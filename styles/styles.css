@@ -1,0 +1,186 @@
+/* Estilo geral */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #001570;
+  padding: 10px 20px;
+  color: #fff;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 15px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+}
+
+.carrinho-container span {
+  background: red;
+  padding: 2px 6px;
+  border-radius: 50%;
+  margin-left: 5px;
+}
+
+/* Pesquisa */
+/* Container e input da pesquisa */
+
+.search-container {
+  position: relative;
+  width: 80%;
+  max-width: 400px;
+  margin: 2rem auto;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 0.5rem 2.5rem 0.5rem 1rem; /* espaço para a lupa */
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+#searchBtn {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+#searchBtn svg:hover {
+  fill: #005bb5;
+}
+
+#searchContainer {
+  position: relative;
+  width: 80%;
+  max-width: 400px;
+  margin: 2rem auto;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 0.5rem 2.5rem 0.5rem 1rem; /* espaço para a lupa */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  transition: all 0.3s ease;
+}
+
+/* Efeito de destaque ao focar */
+#searchInput:focus {
+  border-color: #0084ff;
+  box-shadow: 0 0 8px rgba(0, 132, 255, 0.5);
+  outline: none;
+}
+
+/* Lupa */
+#searchIcon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Animação ao passar o mouse */
+#searchIcon:hover {
+  transform: translateY(-50%) scale(1.2);
+  filter: brightness(1.2);
+}
+
+
+/* Menu responsivo */
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+}
+
+/* Produtos */
+.produtos {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.produto {
+  border: 1px solid #ccc;
+  padding: 10px;
+  width: 200px;
+  text-align: center;
+}
+
+/* Estoque */
+.painel-estoque {
+  padding: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #001570;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+  }
+  .nav-links.show {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* Correções de clique e camadas */
+.navbar { z-index: 1000; }
+#mainNav { z-index: 1002; }     /* menu acima do overlay */
+#navOverlay { z-index: 1001; }  /* overlay logo abaixo do menu */
+
+/* Aumenta a área clicável também no desktop */
+nav ul li a {
+  padding: .5rem .4rem;
+}
+
+/* Mobile drawer permanece igual, só garantindo z-index e largura total do link */
+@media (max-width:800px){
+  nav ul li a { padding: 1rem 1.25rem; width: 100%; }
+}
+
+/* Links do menu clicáveis em toda a largura (desktop e mobile) */
+nav ul li a{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.75rem 1rem;   /* aumenta a área clicável */
+  width:100%;            /* pega toda a linha */
+}
+
+/* Garantias de camadas corretas */
+.navbar{ z-index:1000; }
+#mainNav{ z-index:1002; }
+#navOverlay{ z-index:1001; }
